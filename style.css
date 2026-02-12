@@ -1,0 +1,241 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    font-family: "Pixelify Sans", sans-serif;
+}
+
+/* Envelope Screen */
+#envelope-container {
+    text-align: center;
+    cursor:pointer;
+}
+
+@keyframes pulse {
+    0% {
+        transform:scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+#envelope{
+    width: 200px;
+    animation: pulse 1.5s infinite;
+    cursor: pointer;
+}
+
+#letter-container{
+    display: none;
+    position:fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-window{
+    width: 90vw;
+    max-width: 800px;
+    aspect-ratio: 3/2;
+    padding: 20px 20px 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 12px;
+    gap: 1px;
+    padding-top: 180px;
+
+    transform: scale(1.2);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+h1 {
+    font-size: 30px;
+    margin:0;
+}
+
+p {
+    font-size: 40px;
+}
+
+/* Cat */
+
+.cat {
+    width: 250px;
+    margin: 10px 0;
+    transition: width 0.4s ease;
+}
+
+.letter-window.final .cat {
+    width: 180px;
+}
+
+/* buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+}
+
+.no-wrapper{
+    position:relative;
+}
+
+.btn {
+    width: 120px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.yes-btn,
+.no-btn {
+width: 120px;
+height: auto;
+display: inline-block;
+}
+
+.yes-btn {
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+}
+
+.no-btn {
+    z-index: 1;
+    position: relative;
+    transition: transform 0.15s ease;
+    cursor: default;
+}
+
+.final-text{
+    font-size: 22px;
+    line-height: 1.4;
+    text-align: center;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: rgba(255,240,240,0.5);
+    border-radius: 12px;
+}
+/* ---------- Smooth Page Fade ---------- */
+body {
+    animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---------- Envelope Cinematic Open ---------- */
+#envelope-container {
+    transition: transform 0.8s cubic-bezier(.68,-0.6,.32,1.6),
+                opacity 0.6s ease;
+}
+
+#envelope-container.opening {
+    transform: scale(1.3) rotate(-8deg);
+    opacity: 0;
+}
+
+/* ---------- 3D Letter Entrance ---------- */
+.letter-window {
+    transform: perspective(1000px) rotateY(15deg) scale(0.9);
+    transition: all 0.8s cubic-bezier(.68,-0.6,.32,1.6);
+}
+
+.letter-window.open {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+}
+
+/* ---------- Floating Cat Effect ---------- */
+.cat {
+    animation: floatCat 4s ease-in-out infinite;
+}
+
+@keyframes floatCat {
+    0%,100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-10px) scale(1.03); }
+}
+
+.cat:hover {
+    filter: drop-shadow(0 0 15px rgba(255,0,120,0.6));
+}
+
+/* ---------- YES Button Glow ---------- */
+.yes-btn {
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { filter: drop-shadow(0 0 5px #ff8fb3); }
+    to { filter: drop-shadow(0 0 20px #ff3f8e); }
+}
+
+/* ---------- NO Button Dash ---------- */
+.no-btn {
+    transition: transform 0.25s cubic-bezier(.68,-0.6,.32,1.6);
+}
+
+/* ---------- Screen Shake ---------- */
+@keyframes shake {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(-3px,2px); }
+    50% { transform: translate(3px,-2px); }
+    75% { transform: translate(-2px,1px); }
+    100% { transform: translate(0,0); }
+}
+
+.shake {
+    animation: shake 0.3s ease;
+}
+ 
+/* Chaotic Late Line Animation */
+.late-line {
+    display: inline-block;
+    font-size: 18px;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Fade + Slide In */
+.late-line.show {
+    animation: lateReveal 0.8s ease forwards,
+               tinyShake 0.6s ease 0.8s;
+}
+
+@keyframes lateReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Very subtle chaos shake */
+@keyframes tinyShake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    50% { transform: translateX(2px); }
+    75% { transform: translateX(-1px); }
+    100% { transform: translateX(0); }
+}
